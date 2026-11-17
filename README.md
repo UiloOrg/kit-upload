@@ -6,17 +6,12 @@
 
 - 分类：表单
 - 起始版本：0.1.0
+- 仓库：[UiloOrg/kit-upload](https://github.com/UiloOrg/kit-upload)
 
 ## 安装
 
 ```bash
 pnpm add @uilo/kit-upload
-```
-
-按需引入样式：
-
-```ts
-import '@uilo/kit-upload/style.css';
 ```
 
 ## 使用
@@ -67,6 +62,11 @@ const onExceed = (reason: string): void => {
 </style>
 ```
 
+## 示例
+
+- `BasicDemo.vue`：基础用法
+- `DragDemo.vue`：DragDemo
+
 ## API
 
 ### 属性
@@ -99,8 +99,3 @@ const onExceed = (reason: string): void => {
 | `default` | 触发区内容。   |
 | `file`    | 自定义文件项。 |
 | `tip`     | 底部提示。     |
-
-## 示例
-
-- `BasicDemo.vue`：基础用法
-- `DragDemo.vue`：DragDemo

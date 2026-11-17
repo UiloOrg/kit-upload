@@ -1,0 +1,22 @@
+{
+  "meta.title": "Upload",
+  "meta.description": "File picker and drop zone with type, size and count validation; no built-in request and a controllable file list.",
+  "props.accept": "Accepted file types using native accept syntax.",
+  "props.multiple": "Whether multiple files can be selected.",
+  "props.maxCount": "Maximum number of files including existing ones.",
+  "props.maxSize": "Maximum size per file in bytes.",
+  "props.disabled": "Whether the upload is disabled.",
+  "props.autoUpload": "Whether to upload immediately after selecting; requests are handled by the caller.",
+  "props.fileList": "Controlled file list.",
+  "props.drag": "Whether drag and drop is enabled.",
+  "events.select": "Emitted with accepted files.",
+  "events.remove": "Emitted when a file is removed.",
+  "events.exceed": "Emitted when files are rejected.",
+  "events.change": "Emitted when the file list changes.",
+  "events.update:fileList": "Two-way binding for the file list.",
+  "slots.default": "Trigger content.",
+  "slots.file": "Custom file item.",
+  "slots.tip": "Footer tip.",
+  "examples.BasicDemo": "Pick files with validation",
+  "examples.DragDemo": "Drag and drop"
+}

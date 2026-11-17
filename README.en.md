@@ -6,17 +6,12 @@ File picker and drop zone with type, size and count validation; no built-in requ
 
 - Category：Form
 - Since：0.1.0
+- Repository：[UiloOrg/kit-upload](https://github.com/UiloOrg/kit-upload)
 
 ## Install
 
 ```bash
 pnpm add @uilo/kit-upload
-```
-
-Import styles：
-
-```ts
-import '@uilo/kit-upload/style.css';
 ```
 
 ## Usage
@@ -67,6 +62,11 @@ const onExceed = (reason: string): void => {
 </style>
 ```
 
+## Examples
+
+- `BasicDemo.en-US.vue`: Pick files with validation
+- `DragDemo.en-US.vue`: Drag and drop
+
 ## API
 
 ### Props
@@ -99,8 +99,3 @@ const onExceed = (reason: string): void => {
 | `default` | Trigger content.  |
 | `file`    | Custom file item. |
 | `tip`     | Footer tip.       |
-
-## Examples
-
-- `BasicDemo.en-US.vue`: Basic usage
-- `DragDemo.en-US.vue`: DragDemo
