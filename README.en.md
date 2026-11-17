@@ -1,0 +1,106 @@
+# UUpload Upload
+
+> Auto-generated. Edit TSDoc in `src/*.types.ts` or `src/meta.ts`, then run `pnpm docs:gen`.
+
+File picker and drop zone with type, size and count validation; no built-in request and a controllable file list.
+
+- Category：Form
+- Since：0.1.0
+
+## Install
+
+```bash
+pnpm add @uilo/kit-upload
+```
+
+Import styles：
+
+```ts
+import '@uilo/kit-upload/style.css';
+```
+
+## Usage
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue';
+
+import { UUpload, type UploadFile } from '@uilo/kit-upload';
+
+const files = ref<UploadFile[]>([]);
+const messages = ref<string[]>([]);
+
+const onExceed = (reason: string): void => {
+  messages.value.push(`Rejected: ${reason}`);
+};
+</script>
+
+<template>
+  <div class="demo-upload">
+    <UUpload
+      v-model:file-list="files"
+      accept=".png,.jpg,.pdf"
+      :max-size="1024 * 1024 * 2"
+      :max-count="3"
+      multiple
+      @exceed="onExceed"
+    >
+      <template #tip>PNG/JPG/PDF up to 2 MB each, 3 files at most.</template>
+    </UUpload>
+    <p v-if="messages.length" class="demo-message">{{ messages.join('; ') }}</p>
+  </div>
+</template>
+
+<style scoped>
+.demo-upload {
+  display: flex;
+  flex-direction: column;
+  gap: var(--uilo-space-2);
+  width: 360px;
+}
+
+.demo-message {
+  margin: 0;
+  color: var(--uilo-color-action-danger);
+  font-size: var(--uilo-font-size-12);
+}
+</style>
+```
+
+## API
+
+### Props
+
+| Prop          | Type           | Default | Description                                                                        |
+| ------------- | -------------- | ------- | ---------------------------------------------------------------------------------- |
+| `accept?`     | `string`       | `—`     | Accepted file types using native accept syntax.                                    |
+| `multiple?`   | `boolean`      | `false` | Whether multiple files can be selected.                                            |
+| `maxCount?`   | `number`       | `—`     | Maximum number of files including existing ones.                                   |
+| `maxSize?`    | `number`       | `—`     | Maximum size per file in bytes.                                                    |
+| `disabled?`   | `boolean`      | `false` | Whether the upload is disabled.                                                    |
+| `autoUpload?` | `boolean`      | `false` | Whether to upload immediately after selecting; requests are handled by the caller. |
+| `fileList?`   | `UploadFile[]` | `—`     | Controlled file list.                                                              |
+| `drag?`       | `boolean`      | `false` | Whether drag and drop is enabled.                                                  |
+
+### Events
+
+| Event             | Payload                                       | Description                         |
+| ----------------- | --------------------------------------------- | ----------------------------------- |
+| `select`          | `[files: File[]]`                             | Emitted with accepted files.        |
+| `remove`          | `[file: UploadFile, index: number]`           | Emitted when a file is removed.     |
+| `exceed`          | `[reason: UploadExceedReason, files: File[]]` | Emitted when files are rejected.    |
+| `change`          | `[files: UploadFile[]]`                       | Emitted when the file list changes. |
+| `update:fileList` | `[files: UploadFile[]]`                       | Two-way binding for the file list.  |
+
+### Slots
+
+| Slot      | Description       |
+| --------- | ----------------- |
+| `default` | Trigger content.  |
+| `file`    | Custom file item. |
+| `tip`     | Footer tip.       |
+
+## Examples
+
+- `BasicDemo.en-US.vue`: Basic usage
+- `DragDemo.en-US.vue`: DragDemo

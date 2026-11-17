@@ -1,0 +1,43 @@
+<script setup lang="ts">
+import { ref } from 'vue';
+
+import { UUpload, type UploadFile } from '@uilo/kit-upload';
+
+const files = ref<UploadFile[]>([]);
+const messages = ref<string[]>([]);
+
+const onExceed = (reason: string): void => {
+  messages.value.push(`拒绝：${reason}`);
+};
+</script>
+
+<template>
+  <div class="demo-upload">
+    <UUpload
+      v-model:file-list="files"
+      accept=".png,.jpg,.pdf"
+      :max-size="1024 * 1024 * 2"
+      :max-count="3"
+      multiple
+      @exceed="onExceed"
+    >
+      <template #tip>支持 PNG/JPG/PDF，单个不超过 2 MB，最多 3 个。</template>
+    </UUpload>
+    <p v-if="messages.length" class="demo-message">{{ messages.join('；') }}</p>
+  </div>
+</template>
+
+<style scoped>
+.demo-upload {
+  display: flex;
+  flex-direction: column;
+  gap: var(--uilo-space-2);
+  width: 360px;
+}
+
+.demo-message {
+  margin: 0;
+  color: var(--uilo-color-action-danger);
+  font-size: var(--uilo-font-size-12);
+}
+</style>
