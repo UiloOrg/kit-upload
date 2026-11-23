@@ -37,7 +37,7 @@ const onExceed = (reason: string): void => {
 
 .demo-message {
   margin: 0;
-  color: var(--uilo-color-action-danger);
+  color: var(--uilo-color-state-danger);
   font-size: var(--uilo-font-size-12);
 }
 </style>

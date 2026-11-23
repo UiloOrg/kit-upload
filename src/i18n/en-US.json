@@ -18,5 +18,6 @@
   "slots.file": "Custom file item.",
   "slots.tip": "Footer tip.",
   "examples.BasicDemo": "Pick files with validation",
-  "examples.DragDemo": "Drag and drop"
+  "examples.DragDemo": "Drag and drop",
+  "examples.TriggerDemo": "Custom trigger"
 }

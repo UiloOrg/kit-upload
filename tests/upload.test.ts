@@ -18,7 +18,7 @@ const selectFiles = async (wrapper: ReturnType<typeof mount>, files: File[]): Pr
 describe('UUpload', () => {
   it('渲染提示文案与可访问触发区', () => {
     const wrapper = mount(UUpload);
-    expect(wrapper.find('.u-upload__trigger').text()).toBe('点击或拖拽文件到此处');
+    expect(wrapper.find('.u-upload__trigger').text()).toBe('点击选择文件');
     expect(wrapper.find('.u-upload__trigger').attributes('role')).toBe('button');
     expect(wrapper.find('.u-upload__trigger').attributes('tabindex')).toBe('0');
   });
@@ -70,12 +70,37 @@ describe('UUpload', () => {
     expect(wrapper.find('.u-upload__size').text()).toBe('2.0 KB');
   });
 
+  it('trigger 插槽替换默认拖拽容器', async () => {
+    const wrapper = mount(UUpload, {
+      slots: { trigger: '<button type="button" class="custom-trigger">选择</button>' },
+      attachTo: document.body,
+    });
+    expect(wrapper.find('.u-upload__trigger').exists()).toBe(false);
+    expect(wrapper.find('.u-upload__custom-trigger').exists()).toBe(true);
+    const input = wrapper.find('.u-upload__input').element as HTMLInputElement;
+    const click = vi.spyOn(input, 'click').mockImplementation(() => undefined);
+    await wrapper.find('.u-upload__custom-trigger').trigger('click');
+    expect(click).toHaveBeenCalledOnce();
+    wrapper.unmount();
+  });
+
   it('键盘 Enter 打开文件选择', async () => {
     const wrapper = mount(UUpload, { attachTo: document.body });
     const input = wrapper.find('.u-upload__input').element as HTMLInputElement;
     const click = vi.spyOn(input, 'click').mockImplementation(() => undefined);
     await wrapper.find('.u-upload__trigger').trigger('keydown', { key: 'Enter' });
     expect(click).toHaveBeenCalledOnce();
+  });
+
+  it('drag=false 时提示改为点击选择并忽略拖拽', async () => {
+    const wrapper = mount(UUpload);
+    expect(wrapper.find('.u-upload__trigger').text()).toBe('点击选择文件');
+    const dataTransfer = new DataTransfer();
+    dataTransfer.items.add(file('a.png', 'image/png'));
+    wrapper
+      .find('.u-upload__trigger')
+      .element.dispatchEvent(new DragEvent('drop', { bubbles: true, dataTransfer }));
+    expect(wrapper.find('.u-upload__item').exists()).toBe(false);
   });
 
   it('拖拽释放后加入文件', async () => {

@@ -144,6 +144,18 @@ const removeFile = (index: number): void => {
       @change="onInputChange"
     />
     <div
+      v-if="$slots.trigger"
+      class="u-upload__custom-trigger"
+      :class="{ 'is-dragging': dragging, 'is-disabled': disabled }"
+      @click="open"
+      @dragover.prevent="onDragOver"
+      @dragleave="onDragLeave"
+      @drop.prevent="onDrop"
+    >
+      <slot name="trigger" :open="open" :disabled="disabled" :dragging="dragging" />
+    </div>
+    <div
+      v-else
       class="u-upload__trigger"
       :class="{ 'is-dragging': dragging }"
       role="button"
@@ -155,7 +167,7 @@ const removeFile = (index: number): void => {
       @dragleave="onDragLeave"
       @drop.prevent="onDrop"
     >
-      <slot>{{ labels.hint }}</slot>
+      <slot>{{ drag ? labels.hint : labels.click }}</slot>
     </div>
     <ul v-if="files.length" class="u-upload__list">
       <li
@@ -210,6 +222,17 @@ const removeFile = (index: number): void => {
   background: var(--uilo-color-bg-subtle);
   border: 1px dashed var(--uilo-color-border-default);
   border-radius: var(--uilo-radius-md);
+}
+
+.u-upload__custom-trigger {
+  display: inline-flex;
+  max-width: 100%;
+}
+
+.u-upload__custom-trigger.is-dragging {
+  border-radius: var(--uilo-radius-md);
+  outline: var(--uilo-focus-ring-width) dashed var(--uilo-color-action-primary);
+  outline-offset: var(--uilo-space-1);
 }
 
 .u-upload__trigger:hover:not(.is-disabled),
@@ -269,7 +292,7 @@ const removeFile = (index: number): void => {
 }
 
 .u-upload__remove:hover {
-  color: var(--uilo-color-action-danger);
+  color: var(--uilo-color-state-danger);
 }
 
 .u-upload__tip {

@@ -1,24 +1,68 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 
-import { UUpload, type UploadFile } from '@uilo/kit-upload';
+import { UUpload } from '@uilo/kit-upload';
 
-const files = ref<UploadFile[]>([
-  { uid: '1', name: '季度报告.pdf', size: 1024 * 512, type: 'application/pdf' },
-  { uid: '2', name: '封面.png', size: 1024 * 128, type: 'image/png' },
-]);
+const files = ref([]);
 </script>
 
 <template>
-  <div class="demo-upload">
-    <UUpload v-model:file-list="files" accept=".png,.pdf" multiple>
-      <template #tip>列表为预置文件，可继续选择或移除。</template>
-    </UUpload>
+  <div class="gallery-demo">
+    <UUpload v-model:file-list="files" :max-count="2" accept=".png,.jpg" />
   </div>
 </template>
 
 <style scoped>
-.demo-upload {
-  width: 360px;
+.gallery-demo {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--uilo-space-2);
+  width: 180px;
+  padding: var(--uilo-space-3);
+  border-radius: var(--uilo-radius-lg);
+  background: var(--uilo-color-bg-surface);
+  box-shadow: var(--uilo-shadow-sm);
+}
+
+.gallery-demo > * {
+  flex-shrink: 0;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--uilo-space-2);
+}
+
+.block {
+  position: relative;
+  width: 100%;
+  height: 64px;
+}
+
+.media {
+  width: 100%;
+}
+
+.bar {
+  padding: var(--uilo-space-1) var(--uilo-space-2);
+  border-radius: var(--uilo-radius-sm);
+  background: var(--uilo-color-bg-subtle);
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-12);
+}
+
+.cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  border-radius: var(--uilo-radius-sm);
+  background: var(--uilo-color-brand-100);
+  color: var(--uilo-color-brand-700);
+  font-size: var(--uilo-font-size-12);
 }
 </style>

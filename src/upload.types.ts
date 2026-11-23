@@ -85,9 +85,12 @@ export interface Emits {
 /** 上传组件插槽。
  * @en Upload slots. */
 export interface Slots {
-  /** 触发区内容。
-   * @en Trigger content. */
+  /** 默认触发区内容（保留默认拖拽容器）。
+   * @en Content inside the default trigger area. */
   default?: () => unknown;
+  /** 完全替换默认拖拽容器；作用域提供打开文件选择的方法。
+   * @en Replaces the whole trigger area; scope exposes a method to open the file picker. */
+  trigger?: (scope: { open: () => void; disabled: boolean; dragging: boolean }) => unknown;
   /** 自定义文件项。
    * @en Custom file item. */
   file?: (scope: { file: UploadFile; index: number; remove: () => void }) => unknown;
