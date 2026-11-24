@@ -1,6 +1,8 @@
 # UUpload Upload
 
-> Auto-generated. Edit TSDoc in `src/*.types.ts` or `src/meta.ts`, then run `pnpm docs:gen`.
+[简体中文](https://github.com/UiloOrg/kit-upload/blob/main/README.md) | English
+
+> Auto-generated. Edit TSDoc in `src/*.types.ts` (or the component `<script>` block) or `src/meta.ts`, then run `pnpm docs:gen`.
 
 File picker and drop zone with type, size and count validation; no built-in request and a controllable file list.
 
@@ -56,7 +58,7 @@ const onExceed = (reason: string): void => {
 
 .demo-message {
   margin: 0;
-  color: var(--uilo-color-action-danger);
+  color: var(--uilo-color-state-danger);
   font-size: var(--uilo-font-size-12);
 }
 </style>
@@ -66,6 +68,7 @@ const onExceed = (reason: string): void => {
 
 - `BasicDemo.en-US.vue`: Pick files with validation
 - `DragDemo.en-US.vue`: Drag and drop
+- `TriggerDemo.en-US.vue`: Custom trigger
 
 ## API
 
@@ -94,8 +97,31 @@ const onExceed = (reason: string): void => {
 
 ### Slots
 
-| Slot      | Description       |
-| --------- | ----------------- |
-| `default` | Trigger content.  |
-| `file`    | Custom file item. |
-| `tip`     | Footer tip.       |
+| Slot      | Payload                                                          | Description                                                                      |
+| --------- | ---------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| `default` | —                                                                | Trigger content.                                                                 |
+| `trigger` | `open: () => void`<br>`disabled: boolean`<br>`dragging: boolean` | Replaces the whole trigger area; scope exposes a method to open the file picker. |
+| `file`    | `file: UploadFile`<br>`index: number`<br>`remove: () => void`    | Custom file item.                                                                |
+| `tip`     | —                                                                | Footer tip.                                                                      |
+
+### Type definitions
+
+#### `UploadFile`
+
+Upload file item.
+
+| Field   | Type     | Default | Description                                          |
+| ------- | -------- | ------- | ---------------------------------------------------- |
+| `uid?`  | `string` | `—`     | Unique id; derived from name and index when omitted. |
+| `name`  | `string` | `—`     | File name.                                           |
+| `size?` | `number` | `—`     | File size in bytes.                                  |
+| `type?` | `string` | `—`     | MIME type.                                           |
+| `raw?`  | `File`   | `—`     | Original File object.                                |
+
+#### `UploadExceedReason`
+
+Upload rejection reason.
+
+```ts
+'type' | 'size' | 'count';
+```

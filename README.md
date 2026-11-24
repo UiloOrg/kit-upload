@@ -1,6 +1,8 @@
 # UUpload 上传
 
-> 自动生成，请修改 `src/*.types.ts` 的 TSDoc 或 `src/meta.ts` 后运行 `pnpm docs:gen`。
+简体中文 | [English](https://github.com/UiloOrg/kit-upload/blob/main/README.en.md)
+
+> 自动生成，请修改 `src/*.types.ts`（或组件 `<script>` 块）的 TSDoc 或 `src/meta.ts` 后运行 `pnpm docs:gen`。
 
 文件选择与拖拽上传入口，内置类型/大小/数量校验，不内置上传请求，文件列表可控。
 
@@ -56,7 +58,7 @@ const onExceed = (reason: string): void => {
 
 .demo-message {
   margin: 0;
-  color: var(--uilo-color-action-danger);
+  color: var(--uilo-color-state-danger);
   font-size: var(--uilo-font-size-12);
 }
 </style>
@@ -65,7 +67,8 @@ const onExceed = (reason: string): void => {
 ## 示例
 
 - `BasicDemo.vue`：基础用法
-- `DragDemo.vue`：DragDemo
+- `DragDemo.vue`：拖拽上传
+- `TriggerDemo.vue`：自定义触发器
 
 ## API
 
@@ -94,8 +97,31 @@ const onExceed = (reason: string): void => {
 
 ### 插槽
 
-| 插槽      | 说明           |
-| --------- | -------------- |
-| `default` | 触发区内容。   |
-| `file`    | 自定义文件项。 |
-| `tip`     | 底部提示。     |
+| 插槽      | 参数                                                             | 说明                                                 |
+| --------- | ---------------------------------------------------------------- | ---------------------------------------------------- |
+| `default` | —                                                                | 默认触发区内容（保留默认拖拽容器）。                 |
+| `trigger` | `open: () => void`<br>`disabled: boolean`<br>`dragging: boolean` | 完全替换默认拖拽容器；作用域提供打开文件选择的方法。 |
+| `file`    | `file: UploadFile`<br>`index: number`<br>`remove: () => void`    | 自定义文件项。                                       |
+| `tip`     | —                                                                | 底部提示。                                           |
+
+### 类型定义
+
+#### `UploadFile`
+
+上传文件项。
+
+| 字段    | 类型     | 默认值 | 说明                                 |
+| ------- | -------- | ------ | ------------------------------------ |
+| `uid?`  | `string` | `—`    | 唯一标识；未提供时由名称与索引生成。 |
+| `name`  | `string` | `—`    | 文件名。                             |
+| `size?` | `number` | `—`    | 文件大小（字节）。                   |
+| `type?` | `string` | `—`    | MIME 类型。                          |
+| `raw?`  | `File`   | `—`    | 原始 File 对象。                     |
+
+#### `UploadExceedReason`
+
+上传拒绝原因。
+
+```ts
+'type' | 'size' | 'count';
+```
