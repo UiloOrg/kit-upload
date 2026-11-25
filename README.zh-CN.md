@@ -2,7 +2,7 @@
 
 [English](https://github.com/UiloOrg/kit-upload/blob/main/README.md) | 简体中文
 
-> 自动生成，请修改 `src/*.types.ts`（或组件 `<script>` 块）的 TSDoc 或 `src/meta.ts` 后运行 `pnpm docs:gen`。
+> 自动生成，请修改组件 `<script>` 块的 TSDoc、`src/i18n/*.json` 文案或 `package.json` 的 `uilo` 后运行 `pnpm docs:gen`。
 
 文件选择与拖拽上传入口，内置类型/大小/数量校验，不内置上传请求，文件列表可控。
 

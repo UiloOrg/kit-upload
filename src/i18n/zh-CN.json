@@ -1,4 +1,6 @@
 {
+  "meta.title": "上传",
+  "meta.description": "文件选择与拖拽上传入口，内置类型/大小/数量校验，不内置上传请求，文件列表可控。",
   "examples.DragDemo": "拖拽上传",
   "examples.TriggerDemo": "自定义触发器"
 }

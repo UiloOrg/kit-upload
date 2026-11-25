@@ -1,6 +1,6 @@
 {
   "name": "@uilo/kit-upload",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Uilo 前端表单 UUpload 上传",
   "type": "module",
   "main": "./dist/index.js",
@@ -81,5 +81,9 @@
     "@uilo/kit-config": "^0.1.1",
     "@uilo/kit-tokens": "^0.1.1",
     "@uilo/kit-style": "^0.1.0"
+  },
+  "uilo": {
+    "name": "UUpload",
+    "since": "0.1.0"
   }
 }

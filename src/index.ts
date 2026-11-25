@@ -5,4 +5,4 @@ export type {
   Slots as UploadSlots,
   UploadExceedReason,
   UploadFile,
-} from './upload.types';
+} from './UUpload.vue';
