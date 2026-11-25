@@ -1,22 +1,22 @@
-# UUpload 上传
+# UUpload Upload
 
-简体中文 | [English](https://github.com/UiloOrg/kit-upload/blob/main/README.en.md)
+English | [简体中文](https://github.com/UiloOrg/kit-upload/blob/main/README.zh-CN.md)
 
-> 自动生成，请修改 `src/*.types.ts`（或组件 `<script>` 块）的 TSDoc 或 `src/meta.ts` 后运行 `pnpm docs:gen`。
+> Auto-generated. Edit TSDoc in `src/*.types.ts` (or the component `<script>` block) or `src/meta.ts`, then run `pnpm docs:gen`.
 
-文件选择与拖拽上传入口，内置类型/大小/数量校验，不内置上传请求，文件列表可控。
+File picker and drop zone with type, size and count validation; no built-in request and a controllable file list.
 
-- 分类：表单
-- 起始版本：0.1.0
-- 仓库：[UiloOrg/kit-upload](https://github.com/UiloOrg/kit-upload)
+- Category：Form
+- Since：0.1.0
+- Repository：[UiloOrg/kit-upload](https://github.com/UiloOrg/kit-upload)
 
-## 安装
+## Install
 
 ```bash
 pnpm add @uilo/kit-upload
 ```
 
-## 使用
+## Usage
 
 ```vue
 <script setup lang="ts">
@@ -28,7 +28,7 @@ const files = ref<UploadFile[]>([]);
 const messages = ref<string[]>([]);
 
 const onExceed = (reason: string): void => {
-  messages.value.push(`拒绝：${reason}`);
+  messages.value.push(`Rejected: ${reason}`);
 };
 </script>
 
@@ -42,9 +42,9 @@ const onExceed = (reason: string): void => {
       multiple
       @exceed="onExceed"
     >
-      <template #tip>支持 PNG/JPG/PDF，单个不超过 2 MB，最多 3 个。</template>
+      <template #tip>PNG/JPG/PDF up to 2 MB each, 3 files at most.</template>
     </UUpload>
-    <p v-if="messages.length" class="demo-message">{{ messages.join('；') }}</p>
+    <p v-if="messages.length" class="demo-message">{{ messages.join('; ') }}</p>
   </div>
 </template>
 
@@ -64,63 +64,63 @@ const onExceed = (reason: string): void => {
 </style>
 ```
 
-## 示例
+## Examples
 
-- `BasicDemo.vue`：基础用法
-- `DragDemo.vue`：拖拽上传
-- `TriggerDemo.vue`：自定义触发器
+- `BasicDemo.en-US.vue`: Pick files with validation
+- `DragDemo.en-US.vue`: Drag and drop
+- `TriggerDemo.en-US.vue`: Custom trigger
 
 ## API
 
-### 属性
+### Props
 
-| 属性          | 类型           | 默认值  | 说明                                               |
-| ------------- | -------------- | ------- | -------------------------------------------------- |
-| `accept?`     | `string`       | `—`     | 接受的文件类型，原生 accept 语法。                 |
-| `multiple?`   | `boolean`      | `false` | 是否允许多选。                                     |
-| `maxCount?`   | `number`       | `—`     | 最大文件数量；与已有文件合计。                     |
-| `maxSize?`    | `number`       | `—`     | 单文件最大字节数。                                 |
-| `disabled?`   | `boolean`      | `false` | 是否禁用。                                         |
-| `autoUpload?` | `boolean`      | `false` | 选择后是否立即上传；组件不内置请求，由调用方处理。 |
-| `fileList?`   | `UploadFile[]` | `—`     | 受控文件列表。                                     |
-| `drag?`       | `boolean`      | `false` | 是否启用拖拽上传。                                 |
+| Prop          | Type           | Default | Description                                                                        |
+| ------------- | -------------- | ------- | ---------------------------------------------------------------------------------- |
+| `accept?`     | `string`       | `—`     | Accepted file types using native accept syntax.                                    |
+| `multiple?`   | `boolean`      | `false` | Whether multiple files can be selected.                                            |
+| `maxCount?`   | `number`       | `—`     | Maximum number of files including existing ones.                                   |
+| `maxSize?`    | `number`       | `—`     | Maximum size per file in bytes.                                                    |
+| `disabled?`   | `boolean`      | `false` | Whether the upload is disabled.                                                    |
+| `autoUpload?` | `boolean`      | `false` | Whether to upload immediately after selecting; requests are handled by the caller. |
+| `fileList?`   | `UploadFile[]` | `—`     | Controlled file list.                                                              |
+| `drag?`       | `boolean`      | `false` | Whether drag and drop is enabled.                                                  |
 
-### 事件
+### Events
 
-| 事件              | 参数                                          | 说明                 |
-| ----------------- | --------------------------------------------- | -------------------- |
-| `select`          | `[files: File[]]`                             | 校验通过后选中文件。 |
-| `remove`          | `[file: UploadFile, index: number]`           | 移除文件。           |
-| `exceed`          | `[reason: UploadExceedReason, files: File[]]` | 文件被拒绝。         |
-| `change`          | `[files: UploadFile[]]`                       | 文件列表变化。       |
-| `update:fileList` | `[files: UploadFile[]]`                       | 文件列表双向绑定。   |
+| Event             | Payload                                       | Description                         |
+| ----------------- | --------------------------------------------- | ----------------------------------- |
+| `select`          | `[files: File[]]`                             | Emitted with accepted files.        |
+| `remove`          | `[file: UploadFile, index: number]`           | Emitted when a file is removed.     |
+| `exceed`          | `[reason: UploadExceedReason, files: File[]]` | Emitted when files are rejected.    |
+| `change`          | `[files: UploadFile[]]`                       | Emitted when the file list changes. |
+| `update:fileList` | `[files: UploadFile[]]`                       | Two-way binding for the file list.  |
 
-### 插槽
+### Slots
 
-| 插槽      | 参数                                                             | 说明                                                 |
-| --------- | ---------------------------------------------------------------- | ---------------------------------------------------- |
-| `default` | —                                                                | 默认触发区内容（保留默认拖拽容器）。                 |
-| `trigger` | `open: () => void`<br>`disabled: boolean`<br>`dragging: boolean` | 完全替换默认拖拽容器；作用域提供打开文件选择的方法。 |
-| `file`    | `file: UploadFile`<br>`index: number`<br>`remove: () => void`    | 自定义文件项。                                       |
-| `tip`     | —                                                                | 底部提示。                                           |
+| Slot      | Payload                                                          | Description                                                                      |
+| --------- | ---------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| `default` | —                                                                | Trigger content.                                                                 |
+| `trigger` | `open: () => void`<br>`disabled: boolean`<br>`dragging: boolean` | Replaces the whole trigger area; scope exposes a method to open the file picker. |
+| `file`    | `file: UploadFile`<br>`index: number`<br>`remove: () => void`    | Custom file item.                                                                |
+| `tip`     | —                                                                | Footer tip.                                                                      |
 
-### 类型定义
+### Type definitions
 
 #### `UploadFile`
 
-上传文件项。
+Upload file item.
 
-| 字段    | 类型     | 默认值 | 说明                                 |
-| ------- | -------- | ------ | ------------------------------------ |
-| `uid?`  | `string` | `—`    | 唯一标识；未提供时由名称与索引生成。 |
-| `name`  | `string` | `—`    | 文件名。                             |
-| `size?` | `number` | `—`    | 文件大小（字节）。                   |
-| `type?` | `string` | `—`    | MIME 类型。                          |
-| `raw?`  | `File`   | `—`    | 原始 File 对象。                     |
+| Field   | Type     | Default | Description                                          |
+| ------- | -------- | ------- | ---------------------------------------------------- |
+| `uid?`  | `string` | `—`     | Unique id; derived from name and index when omitted. |
+| `name`  | `string` | `—`     | File name.                                           |
+| `size?` | `number` | `—`     | File size in bytes.                                  |
+| `type?` | `string` | `—`     | MIME type.                                           |
+| `raw?`  | `File`   | `—`     | Original File object.                                |
 
 #### `UploadExceedReason`
 
-上传拒绝原因。
+Upload rejection reason.
 
 ```ts
 'type' | 'size' | 'count';

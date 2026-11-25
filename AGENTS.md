@@ -8,7 +8,7 @@
 
 - 包名：`@uilo/kit-upload`
 - 组件：`UUpload`，分类：`form`
-- 文档：`README.md` / `README.en.md` 由 `pnpm docs:gen` 生成，禁止手改。
+- 文档：`README.md`（英文）/ `README.zh-CN.md`（中文） 由 `pnpm docs:gen` 生成，禁止手改。
 
 ## 命令
 
