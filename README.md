@@ -9,6 +9,7 @@ File picker and drop zone with type, size and count validation; no built-in requ
 - Category：Form
 - Since：0.1.0
 - Repository：[UiloOrg/kit-upload](https://github.com/UiloOrg/kit-upload)
+- Documentation：[uilo.dev/components/upload](https://uilo.dev/components/upload)
 
 ## Install
 
@@ -17,6 +18,14 @@ pnpm add @uilo/kit-upload
 ```
 
 ## Usage
+
+```ts
+import { UUpload } from '@uilo/kit-upload';
+```
+
+## Examples
+
+### Pick files with validation
 
 ```vue
 <script setup lang="ts">
@@ -64,11 +73,50 @@ const onExceed = (reason: string): void => {
 </style>
 ```
 
-## Examples
+### Drag and drop
 
-- `BasicDemo.en-US.vue`: Pick files with validation
-- `DragDemo.en-US.vue`: Drag and drop
-- `TriggerDemo.en-US.vue`: Custom trigger
+```vue
+<script setup lang="ts">
+import { ref } from 'vue';
+
+import { UUpload, type UploadFile } from '@uilo/kit-upload';
+
+const files = ref<UploadFile[]>([]);
+</script>
+
+<template>
+  <div class="demo-upload">
+    <UUpload v-model:file-list="files" drag multiple>
+      <template #tip>Drop files into the area above to add them to the list.</template>
+    </UUpload>
+  </div>
+</template>
+
+<style scoped>
+.demo-upload {
+  width: 360px;
+}
+</style>
+```
+
+### Custom trigger
+
+```vue
+<script setup lang="ts">
+import { UButton } from '@uilo/kit-button';
+
+import { UUpload } from '@uilo/kit-upload';
+</script>
+
+<template>
+  <UUpload drag>
+    <template #trigger="{ open }">
+      <UButton variant="primary" @click.stop="open">Choose file</UButton>
+    </template>
+    <template #tip>You can also drop files onto the button</template>
+  </UUpload>
+</template>
+```
 
 ## API
 

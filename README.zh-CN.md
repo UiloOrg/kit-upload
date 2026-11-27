@@ -9,6 +9,7 @@
 - 分类：表单
 - 起始版本：0.1.0
 - 仓库：[UiloOrg/kit-upload](https://github.com/UiloOrg/kit-upload)
+- 文档：[uilo.dev/zh-CN/components/upload](https://uilo.dev/zh-CN/components/upload)
 
 ## 安装
 
@@ -17,6 +18,14 @@ pnpm add @uilo/kit-upload
 ```
 
 ## 使用
+
+```ts
+import { UUpload } from '@uilo/kit-upload';
+```
+
+## 示例
+
+### 基础用法
 
 ```vue
 <script setup lang="ts">
@@ -64,11 +73,50 @@ const onExceed = (reason: string): void => {
 </style>
 ```
 
-## 示例
+### 拖拽上传
 
-- `BasicDemo.vue`：基础用法
-- `DragDemo.vue`：拖拽上传
-- `TriggerDemo.vue`：自定义触发器
+```vue
+<script setup lang="ts">
+import { ref } from 'vue';
+
+import { UUpload, type UploadFile } from '@uilo/kit-upload';
+
+const files = ref<UploadFile[]>([]);
+</script>
+
+<template>
+  <div class="demo-upload">
+    <UUpload v-model:file-list="files" drag multiple>
+      <template #tip>拖拽文件到上方区域即可加入列表。</template>
+    </UUpload>
+  </div>
+</template>
+
+<style scoped>
+.demo-upload {
+  width: 360px;
+}
+</style>
+```
+
+### 自定义触发器
+
+```vue
+<script setup lang="ts">
+import { UButton } from '@uilo/kit-button';
+
+import { UUpload } from '@uilo/kit-upload';
+</script>
+
+<template>
+  <UUpload drag>
+    <template #trigger="{ open }">
+      <UButton variant="primary" @click.stop="open">选择文件</UButton>
+    </template>
+    <template #tip>也可以把文件拖到按钮上</template>
+  </UUpload>
+</template>
+```
 
 ## API
 
