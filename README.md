@@ -4,7 +4,7 @@ English | [简体中文](https://github.com/UiloOrg/kit-upload/blob/main/README.
 
 > Auto-generated. Edit TSDoc in the component `<script>` block, copy in `src/i18n/*.json`, or `uilo` in `package.json`, then run `pnpm docs:gen`.
 
-File picker and drop zone with type, size and count validation; no built-in request and a controllable file list.
+File picker and drop zone with controlled list, type/size/count validation, native attributes, auto-upload and preview events.
 
 - Category：Form
 - Since：0.1.0
@@ -25,7 +25,7 @@ import { UUpload } from '@uilo/kit-upload';
 
 ## Examples
 
-### Pick files with validation
+### Controlled list and validation
 
 ```vue
 <script setup lang="ts">
@@ -118,39 +118,156 @@ import { UUpload } from '@uilo/kit-upload';
 </template>
 ```
 
+### Native attributes and accessibility
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue';
+
+import { UUpload, type UploadFile } from '@uilo/kit-upload';
+
+const files = ref<UploadFile[]>([]);
+</script>
+
+<template>
+  <div class="demo">
+    <label id="resume-label" class="demo-label">Resume file</label>
+    <UUpload
+      id="resume-upload"
+      v-model:file-list="files"
+      name="resume"
+      accept=".pdf"
+      required
+      :show-file-list="false"
+      aria-labelledby="resume-label"
+      aria-describedby="resume-hint"
+    >
+      <template #tip>PDF only; the selected file list is hidden.</template>
+    </UUpload>
+    <p id="resume-hint" class="demo-hint">{{ files.length }} file(s) selected.</p>
+  </div>
+</template>
+
+<style scoped>
+.demo {
+  display: grid;
+  gap: var(--uilo-space-2);
+  width: 360px;
+}
+
+.demo-label {
+  color: var(--uilo-color-text-primary);
+  font-size: var(--uilo-font-size-13);
+  font-weight: var(--uilo-font-weight-medium);
+}
+
+.demo-hint {
+  margin: 0;
+  color: var(--uilo-color-text-muted);
+  font-size: var(--uilo-font-size-12);
+}
+</style>
+```
+
+### Auto-upload and preview events
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue';
+
+import { UUpload, type UploadFile } from '@uilo/kit-upload';
+
+const files = ref<UploadFile[]>([]);
+const uploaded = ref('');
+const previewed = ref('');
+
+const onUpload = (selected: File[]): void => {
+  uploaded.value = `Upload requested: ${selected.map((file) => file.name).join(', ')}`;
+};
+
+const onPreview = (file: UploadFile): void => {
+  previewed.value = `Preview: ${file.name}`;
+};
+</script>
+
+<template>
+  <div class="demo">
+    <UUpload v-model:file-list="files" auto-upload multiple @upload="onUpload" @preview="onPreview">
+      <template #tip>
+        autoUpload only emits upload; the request is still handled by the caller.
+      </template>
+    </UUpload>
+    <p class="demo-hint">{{ uploaded || 'upload not fired yet' }}</p>
+    <p class="demo-hint">{{ previewed || 'Click a file name to fire preview' }}</p>
+  </div>
+</template>
+
+<style scoped>
+.demo {
+  display: grid;
+  gap: var(--uilo-space-2);
+  width: 360px;
+}
+
+.demo-hint {
+  margin: 0;
+  color: var(--uilo-color-text-muted);
+  font-size: var(--uilo-font-size-12);
+}
+</style>
+```
+
 ## API
 
 ### Props
 
-| Prop          | Type           | Default | Description                                                                        |
-| ------------- | -------------- | ------- | ---------------------------------------------------------------------------------- |
-| `accept?`     | `string`       | `—`     | Accepted file types using native accept syntax.                                    |
-| `multiple?`   | `boolean`      | `false` | Whether multiple files can be selected.                                            |
-| `maxCount?`   | `number`       | `—`     | Maximum number of files including existing ones.                                   |
-| `maxSize?`    | `number`       | `—`     | Maximum size per file in bytes.                                                    |
-| `disabled?`   | `boolean`      | `false` | Whether the upload is disabled.                                                    |
-| `autoUpload?` | `boolean`      | `false` | Whether to upload immediately after selecting; requests are handled by the caller. |
-| `fileList?`   | `UploadFile[]` | `—`     | Controlled file list.                                                              |
-| `drag?`       | `boolean`      | `false` | Whether drag and drop is enabled.                                                  |
+| Prop               | Type                                 | Default | Description                                                      |
+| ------------------ | ------------------------------------ | ------- | ---------------------------------------------------------------- |
+| `accept?`          | `string`                             | `—`     | Accepted file types using native accept syntax.                  |
+| `multiple?`        | `boolean`                            | `false` | Whether multiple files can be selected.                          |
+| `maxCount?`        | `number`                             | `—`     | Maximum number of files including existing ones.                 |
+| `maxSize?`         | `number`                             | `—`     | Maximum size per file in bytes.                                  |
+| `disabled?`        | `boolean`                            | `false` | Whether the upload is disabled.                                  |
+| `autoUpload?`      | `boolean`                            | `false` | Emit upload after selection; requests are handled by the caller. |
+| `fileList?`        | `UploadFile[]`                       | `—`     | Controlled file list.                                            |
+| `drag?`            | `boolean`                            | `false` | Whether drag and drop is enabled.                                |
+| `showFileList?`    | `boolean`                            | `true`  | Whether to show the file list.                                   |
+| `id?`              | `string`                             | `—`     | Native id applied to the focusable trigger.                      |
+| `name?`            | `string`                             | `—`     | Native file field name.                                          |
+| `capture?`         | `boolean \| 'user' \| 'environment'` | `—`     | Native capture attribute for mobile capture.                     |
+| `required?`        | `boolean`                            | `false` | Whether required.                                                |
+| `ariaLabel?`       | `string`                             | `—`     | Accessible name when there is no visible text.                   |
+| `ariaLabelledby?`  | `string`                             | `—`     | Id of the visible label.                                         |
+| `ariaDescribedby?` | `string`                             | `—`     | Id of the tip text; defaults to the tip slot.                    |
 
 ### Events
 
-| Event             | Payload                                       | Description                         |
-| ----------------- | --------------------------------------------- | ----------------------------------- |
-| `select`          | `[files: File[]]`                             | Emitted with accepted files.        |
-| `remove`          | `[file: UploadFile, index: number]`           | Emitted when a file is removed.     |
-| `exceed`          | `[reason: UploadExceedReason, files: File[]]` | Emitted when files are rejected.    |
-| `change`          | `[files: UploadFile[]]`                       | Emitted when the file list changes. |
-| `update:fileList` | `[files: UploadFile[]]`                       | Two-way binding for the file list.  |
+| Event             | Payload                                       | Description                                      |
+| ----------------- | --------------------------------------------- | ------------------------------------------------ |
+| `select`          | `[files: File[]]`                             | Emitted with accepted files.                     |
+| `remove`          | `[file: UploadFile, index: number]`           | Emitted when a file is removed.                  |
+| `exceed`          | `[reason: UploadExceedReason, files: File[]]` | Emitted when files are rejected.                 |
+| `change`          | `[files: UploadFile[]]`                       | Emitted when the file list changes.              |
+| `update:fileList` | `[files: UploadFile[]]`                       | Two-way binding for the file list.               |
+| `upload`          | `[files: File[]]`                             | Emitted after selection when autoUpload is true. |
+| `preview`         | `[file: UploadFile, index: number]`           | Emitted when a file is activated for preview.    |
+
+### Exposed API
+
+| Method  | Type                       | Description |
+| ------- | -------------------------- | ----------- |
+| `root`  | `HTMLElement \| null`      | —           |
+| `input` | `HTMLInputElement \| null` | —           |
+| `open`  | `() => void`               | —           |
 
 ### Slots
 
-| Slot      | Payload                                                          | Description                                                                      |
-| --------- | ---------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| `default` | —                                                                | Trigger content.                                                                 |
-| `trigger` | `open: () => void`<br>`disabled: boolean`<br>`dragging: boolean` | Replaces the whole trigger area; scope exposes a method to open the file picker. |
-| `file`    | `file: UploadFile`<br>`index: number`<br>`remove: () => void`    | Custom file item.                                                                |
-| `tip`     | —                                                                | Footer tip.                                                                      |
+| Slot      | Payload                                                          | Description                                          |
+| --------- | ---------------------------------------------------------------- | ---------------------------------------------------- |
+| `default` | —                                                                | Trigger content.                                     |
+| `trigger` | `open: () => void`<br>`disabled: boolean`<br>`dragging: boolean` | Replaces the whole trigger area; scope exposes open. |
+| `file`    | `file: UploadFile`<br>`index: number`<br>`remove: () => void`    | Custom file item.                                    |
+| `tip`     | —                                                                | Footer tip.                                          |
 
 ### Type definitions
 

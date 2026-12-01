@@ -1,6 +1,9 @@
 {
   "meta.title": "上传",
-  "meta.description": "文件选择与拖拽上传入口，内置类型/大小/数量校验，不内置上传请求，文件列表可控。",
+  "meta.description": "文件选择与拖拽上传入口，支持受控列表、类型/大小/数量校验、原生属性、自动上传事件与预览事件。",
+  "examples.BasicDemo": "受控列表与校验",
   "examples.DragDemo": "拖拽上传",
-  "examples.TriggerDemo": "自定义触发器"
+  "examples.TriggerDemo": "自定义触发器",
+  "examples.AccessibilityDemo": "原生属性与可访问性",
+  "examples.AutoUploadDemo": "自动上传与预览事件"
 }

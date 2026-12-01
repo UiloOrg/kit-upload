@@ -61,6 +61,41 @@ export interface Props {
    * @en Whether drag and drop is enabled.
    */
   drag?: boolean;
+  /** 是否显示文件列表。
+   * @default true
+   * @en Whether to show the file list.
+   */
+  showFileList?: boolean;
+  /** 原生 id；作用于可聚焦触发区。
+   * @en Native id applied to the focusable trigger.
+   */
+  id?: string;
+  /** 原生文件字段名。
+   * @en Native file field name.
+   */
+  name?: string;
+  /** 原生 capture 属性，移动端可直接调用相机。
+   * @en Native capture attribute for mobile capture.
+   */
+  capture?: boolean | 'user' | 'environment';
+  /**
+   * 是否必填。
+   * @default false
+   * @en Whether required.
+   */
+  required?: boolean;
+  /** 无可见文本时的可访问名称。
+   * @en Accessible name when there is no visible text.
+   */
+  ariaLabel?: string;
+  /** 关联可见标签的 id。
+   * @en Id of the visible label.
+   */
+  ariaLabelledby?: string;
+  /** 关联提示文本的 id；默认关联 tip 插槽。
+   * @en Id of the tip text; defaults to the tip slot.
+   */
+  ariaDescribedby?: string;
 }
 
 /** 上传组件事件。
@@ -81,6 +116,12 @@ export interface Emits {
   /** 文件列表双向绑定。
    * @en Two-way binding for the file list. */
   'update:fileList': [files: UploadFile[]];
+  /** autoUpload 为 true 时，选中文件后触发。
+   * @en Emitted after selection when autoUpload is true. */
+  upload: [files: File[]];
+  /** 请求预览文件。
+   * @en Emitted when a file is activated for preview. */
+  preview: [file: UploadFile, index: number];
 }
 
 /** 上传组件插槽。
@@ -99,23 +140,45 @@ export interface Slots {
    * @en Footer tip. */
   tip?: () => unknown;
 }
+
+/** 上传组件实例。 */
+export interface Expose {
+  /** 根元素。 */
+  root: HTMLElement | null;
+  /** 原生文件输入。 */
+  input: HTMLInputElement | null;
+  /** 打开文件选择。 */
+  open: () => void;
+}
 </script>
 
 <script setup lang="ts">
 import { useUiloConfig } from '@uilo/kit-config';
-import { computed, ref, watch } from 'vue';
+import { computed, ref, useId, useSlots, watch } from 'vue';
 
 const props = withDefaults(defineProps<Props>(), {
   multiple: false,
   disabled: false,
   autoUpload: false,
   drag: false,
+  showFileList: true,
+  id: undefined,
+  name: '',
+  capture: undefined,
+  required: false,
+  ariaLabel: '',
+  ariaLabelledby: '',
+  ariaDescribedby: '',
 });
 const emit = defineEmits<Emits>();
 defineSlots<Slots>();
 
 const config = useUiloConfig();
+const slots = useSlots();
 const labels = computed(() => config.value.locale.upload);
+const uid = useId();
+const tipId = `${uid}-tip`;
+const root = ref<HTMLElement>();
 const inputRef = ref<HTMLInputElement | null>(null);
 const innerFiles = ref<UploadFile[]>([...(props.fileList ?? [])]);
 const dragging = ref(false);
@@ -158,9 +221,10 @@ const toUploadFile = (file: File, index: number): UploadFile => ({
   raw: file,
 });
 
-const emitFiles = (): void => {
-  emit('change', files.value);
-  emit('update:fileList', files.value);
+const emitFiles = (next: UploadFile[]): void => {
+  if (props.fileList === undefined) innerFiles.value = next;
+  emit('change', next);
+  emit('update:fileList', next);
 };
 
 const addFiles = (incoming: File[]): void => {
@@ -184,12 +248,13 @@ const addFiles = (incoming: File[]): void => {
   for (const item of rejected) emit('exceed', item.reason, item.files);
   if (accepted.length === 0) return;
 
-  innerFiles.value = [
-    ...innerFiles.value,
-    ...accepted.map((file, index) => toUploadFile(file, innerFiles.value.length + index)),
+  const next = [
+    ...files.value,
+    ...accepted.map((file, index) => toUploadFile(file, files.value.length + index)),
   ];
   emit('select', accepted);
-  emitFiles();
+  emitFiles(next);
+  if (props.autoUpload) emit('upload', accepted);
 };
 
 const open = (): void => {
@@ -227,20 +292,29 @@ const onDrop = (event: DragEvent): void => {
 const removeFile = (index: number): void => {
   const file = files.value[index];
   if (!file) return;
-  innerFiles.value = files.value.filter((_, itemIndex) => itemIndex !== index);
+  const next = files.value.filter((_, itemIndex) => itemIndex !== index);
   emit('remove', file, index);
-  emitFiles();
+  emitFiles(next);
 };
+
+const previewFile = (file: UploadFile, index: number): void => {
+  emit('preview', file, index);
+};
+
+defineExpose({ root, input: inputRef, open });
 </script>
 
 <template>
-  <div class="u-upload" :class="{ 'u-upload--drag': drag, 'is-disabled': disabled }">
+  <div ref="root" class="u-upload" :class="{ 'u-upload--drag': drag, 'is-disabled': disabled }">
     <input
       ref="inputRef"
       class="u-upload__input"
       type="file"
       :accept="accept"
       :multiple="multiple"
+      :name="name || undefined"
+      :capture="capture"
+      :required="required"
       :disabled="disabled"
       @change="onInputChange"
     />
@@ -257,11 +331,16 @@ const removeFile = (index: number): void => {
     </div>
     <div
       v-else
+      :id="id"
       class="u-upload__trigger"
       :class="{ 'is-dragging': dragging }"
       role="button"
       :tabindex="disabled ? -1 : 0"
       :aria-disabled="disabled || undefined"
+      :aria-label="ariaLabel || undefined"
+      :aria-labelledby="ariaLabelledby || undefined"
+      :aria-describedby="ariaDescribedby || (slots.tip ? tipId : undefined)"
+      :aria-required="required ? 'true' : undefined"
       @click="open"
       @keydown="onKeydown"
       @dragover.prevent="onDragOver"
@@ -270,14 +349,16 @@ const removeFile = (index: number): void => {
     >
       <slot>{{ drag ? labels.hint : labels.click }}</slot>
     </div>
-    <ul v-if="files.length" class="u-upload__list">
+    <ul v-if="showFileList && files.length" class="u-upload__list">
       <li
         v-for="(file, index) in files"
         :key="file.uid ?? `${file.name}-${index}`"
         class="u-upload__item"
       >
         <slot name="file" :file="file" :index="index" :remove="() => removeFile(index)">
-          <span class="u-upload__name">{{ file.name }}</span>
+          <button type="button" class="u-upload__name" @click="previewFile(file, index)">
+            {{ file.name }}
+          </button>
           <span v-if="file.size" class="u-upload__size">{{ formatSize(file.size) }}</span>
           <button
             type="button"
@@ -290,7 +371,7 @@ const removeFile = (index: number): void => {
         </slot>
       </li>
     </ul>
-    <p v-if="$slots.tip" class="u-upload__tip"><slot name="tip" /></p>
+    <p v-if="$slots.tip" :id="tipId" class="u-upload__tip"><slot name="tip" /></p>
   </div>
 </template>
 
@@ -373,9 +454,21 @@ const removeFile = (index: number): void => {
 .u-upload__name {
   flex: 1;
   min-width: 0;
+  padding: 0;
   overflow: hidden;
+  color: inherit;
+  font: inherit;
+  text-align: left;
   text-overflow: ellipsis;
   white-space: nowrap;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+}
+
+.u-upload__name:hover {
+  color: var(--uilo-color-action-primary);
+  text-decoration: underline;
 }
 
 .u-upload__size {
@@ -394,6 +487,12 @@ const removeFile = (index: number): void => {
 
 .u-upload__remove:hover {
   color: var(--uilo-color-state-danger);
+}
+
+.u-upload__name:focus-visible,
+.u-upload__remove:focus-visible {
+  outline: var(--uilo-focus-ring-width) solid var(--uilo-color-focus-ring);
+  outline-offset: var(--uilo-focus-ring-offset);
 }
 
 .u-upload__tip {

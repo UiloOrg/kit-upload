@@ -124,3 +124,86 @@ describe('UUpload', () => {
     expect(wrapper.find('.u-upload__trigger').attributes('tabindex')).toBe('-1');
   });
 });
+
+describe('UUpload controlled state and accessibility', () => {
+  it('受控模式下回传包含新文件的新列表', async () => {
+    const wrapper = mount(UUpload, { props: { fileList: [], multiple: true } });
+    await selectFiles(wrapper, [file('a.png', 'image/png')]);
+    const next = wrapper.emitted('update:fileList')?.[0]?.[0] as { name: string }[];
+    expect(next).toHaveLength(1);
+    expect(next[0]?.name).toBe('a.png');
+    expect((wrapper.emitted('change')?.[0]?.[0] as { name: string }[])[0]?.name).toBe('a.png');
+
+    await wrapper.setProps({ fileList: next as never });
+    expect(wrapper.find('.u-upload__name').text()).toBe('a.png');
+  });
+
+  it('受控模式下移除文件回传剩余列表', async () => {
+    const wrapper = mount(UUpload, {
+      props: {
+        fileList: [
+          { uid: '1', name: 'a.png' },
+          { uid: '2', name: 'b.png' },
+        ],
+      },
+    });
+    await wrapper.find('.u-upload__remove').trigger('click');
+    const next = wrapper.emitted('update:fileList')?.[0]?.[0] as { name: string }[];
+    expect(next.map((item) => item.name)).toEqual(['b.png']);
+  });
+
+  it('showFileList 可隐藏文件列表', () => {
+    const wrapper = mount(UUpload, {
+      props: { showFileList: false, fileList: [{ uid: '1', name: 'a.png' }] },
+    });
+    expect(wrapper.find('.u-upload__list').exists()).toBe(false);
+    expect(wrapper.emitted('change')).toBeUndefined();
+  });
+
+  it('透传原生属性并关联提示', () => {
+    const wrapper = mount(UUpload, {
+      props: {
+        id: 'resume-upload',
+        name: 'resume',
+        capture: 'user',
+        required: true,
+        ariaLabel: '上传简历',
+        ariaLabelledby: 'resume-label',
+      },
+      slots: { tip: 'PDF only' },
+    });
+    const input = wrapper.find('.u-upload__input');
+    expect(input.attributes('name')).toBe('resume');
+    expect(input.attributes('capture')).toBe('user');
+    expect(input.attributes('required')).toBeDefined();
+    const trigger = wrapper.find('.u-upload__trigger');
+    expect(trigger.attributes('id')).toBe('resume-upload');
+    expect(trigger.attributes('aria-label')).toBe('上传简历');
+    expect(trigger.attributes('aria-labelledby')).toBe('resume-label');
+    expect(trigger.attributes('aria-required')).toBe('true');
+    expect(trigger.attributes('aria-describedby')).toBeTruthy();
+    expect(wrapper.find('.u-upload__tip').attributes('id')).toBe(
+      trigger.attributes('aria-describedby'),
+    );
+  });
+
+  it('autoUpload 触发 upload，点击文件名触发 preview', async () => {
+    const wrapper = mount(UUpload, { props: { autoUpload: true, multiple: true } });
+    await selectFiles(wrapper, [file('a.png', 'image/png')]);
+    expect(wrapper.emitted('upload')?.[0]?.[0]).toHaveLength(1);
+    await wrapper.find('.u-upload__name').trigger('click');
+    expect(wrapper.emitted('preview')?.[0]?.[0]).toMatchObject({ name: 'a.png' });
+    expect(wrapper.emitted('preview')?.[0]?.[1]).toBe(0);
+  });
+
+  it('暴露 open 与原生 input', () => {
+    const wrapper = mount(UUpload, { attachTo: document.body });
+    const input = wrapper.find('.u-upload__input').element as HTMLInputElement;
+    const click = vi.spyOn(input, 'click').mockImplementation(() => undefined);
+    const vm = wrapper.vm as unknown as { open: () => void; input: HTMLInputElement | null };
+    vm.open();
+    expect(click).toHaveBeenCalledOnce();
+    expect(vm.input).toBe(input);
+    wrapper.unmount();
+  });
+});

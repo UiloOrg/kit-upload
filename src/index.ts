@@ -3,6 +3,7 @@ export type {
   Emits as UploadEmits,
   Props as UploadProps,
   Slots as UploadSlots,
+  Expose as UploadExpose,
   UploadExceedReason,
   UploadFile,
 } from './UUpload.vue';
