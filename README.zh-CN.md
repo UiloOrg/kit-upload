@@ -231,12 +231,12 @@ const onPreview = (file: UploadFile): void => {
 | `drag?`            | `boolean`                            | `false` | 是否启用拖拽上传。                                 |
 | `showFileList?`    | `boolean`                            | `true`  | 是否显示文件列表。                                 |
 | `id?`              | `string`                             | `—`     | 原生 id；作用于可聚焦触发区。                      |
-| `name?`            | `string`                             | `—`     | 原生文件字段名。                                   |
+| `name?`            | `string`                             | `''`    | 原生文件字段名。                                   |
 | `capture?`         | `boolean \| 'user' \| 'environment'` | `—`     | 原生 capture 属性，移动端可直接调用相机。          |
 | `required?`        | `boolean`                            | `false` | 是否必填。                                         |
-| `ariaLabel?`       | `string`                             | `—`     | 无可见文本时的可访问名称。                         |
-| `ariaLabelledby?`  | `string`                             | `—`     | 关联可见标签的 id。                                |
-| `ariaDescribedby?` | `string`                             | `—`     | 关联提示文本的 id；默认关联 tip 插槽。             |
+| `ariaLabel?`       | `string`                             | `''`    | 无可见文本时的可访问名称。                         |
+| `ariaLabelledby?`  | `string`                             | `''`    | 关联可见标签的 id。                                |
+| `ariaDescribedby?` | `string`                             | `''`    | 关联提示文本的 id；默认关联 tip 插槽。             |
 
 ### 事件
 

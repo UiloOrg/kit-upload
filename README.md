@@ -233,12 +233,12 @@ const onPreview = (file: UploadFile): void => {
 | `drag?`            | `boolean`                            | `false` | Whether drag and drop is enabled.                                |
 | `showFileList?`    | `boolean`                            | `true`  | Whether to show the file list.                                   |
 | `id?`              | `string`                             | `—`     | Native id applied to the focusable trigger.                      |
-| `name?`            | `string`                             | `—`     | Native file field name.                                          |
+| `name?`            | `string`                             | `''`    | Native file field name.                                          |
 | `capture?`         | `boolean \| 'user' \| 'environment'` | `—`     | Native capture attribute for mobile capture.                     |
 | `required?`        | `boolean`                            | `false` | Whether required.                                                |
-| `ariaLabel?`       | `string`                             | `—`     | Accessible name when there is no visible text.                   |
-| `ariaLabelledby?`  | `string`                             | `—`     | Id of the visible label.                                         |
-| `ariaDescribedby?` | `string`                             | `—`     | Id of the tip text; defaults to the tip slot.                    |
+| `ariaLabel?`       | `string`                             | `''`    | Accessible name when there is no visible text.                   |
+| `ariaLabelledby?`  | `string`                             | `''`    | Id of the visible label.                                         |
+| `ariaDescribedby?` | `string`                             | `''`    | Id of the tip text; defaults to the tip slot.                    |
 
 ### Events
 

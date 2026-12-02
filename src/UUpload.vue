@@ -153,10 +153,10 @@ export interface Expose {
 </script>
 
 <script setup lang="ts">
-import { useUiloConfig } from '@uilo/kit-config';
+import { useUiloConfig, useComponentProps } from '@uilo/kit-config';
 import { computed, ref, useId, useSlots, watch } from 'vue';
 
-const props = withDefaults(defineProps<Props>(), {
+const rawProps = withDefaults(defineProps<Props>(), {
   multiple: false,
   disabled: false,
   autoUpload: false,
@@ -171,6 +171,7 @@ const props = withDefaults(defineProps<Props>(), {
   ariaDescribedby: '',
 });
 const emit = defineEmits<Emits>();
+const props = useComponentProps('UUpload', rawProps);
 defineSlots<Slots>();
 
 const config = useUiloConfig();
