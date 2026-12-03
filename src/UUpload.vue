@@ -154,7 +154,7 @@ export interface Expose {
 
 <script setup lang="ts">
 import { useUiloConfig, useComponentProps } from '@uilo/kit-config';
-import { computed, ref, useId, useSlots, watch } from 'vue';
+import { computed, onMounted, ref, useId, useSlots, watch } from 'vue';
 
 const rawProps = withDefaults(defineProps<Props>(), {
   multiple: false,
@@ -183,6 +183,11 @@ const root = ref<HTMLElement>();
 const inputRef = ref<HTMLInputElement | null>(null);
 const innerFiles = ref<UploadFile[]>([...(props.fileList ?? [])]);
 const dragging = ref(false);
+const coarsePointer = ref(false);
+onMounted(() => {
+  coarsePointer.value = window.matchMedia('(pointer: coarse)').matches;
+});
+const effectiveDrag = computed(() => props.drag && !coarsePointer.value);
 
 const files = computed(() => props.fileList ?? innerFiles.value);
 
@@ -276,7 +281,7 @@ const onKeydown = (event: KeyboardEvent): void => {
 };
 
 const onDragOver = (): void => {
-  if (props.disabled || !props.drag) return;
+  if (props.disabled || !effectiveDrag.value) return;
   dragging.value = true;
 };
 
@@ -285,7 +290,7 @@ const onDragLeave = (): void => {
 };
 
 const onDrop = (event: DragEvent): void => {
-  if (props.disabled || !props.drag) return;
+  if (props.disabled || !effectiveDrag.value) return;
   dragging.value = false;
   addFiles(Array.from(event.dataTransfer?.files ?? []));
 };
@@ -306,7 +311,11 @@ defineExpose({ root, input: inputRef, open });
 </script>
 
 <template>
-  <div ref="root" class="u-upload" :class="{ 'u-upload--drag': drag, 'is-disabled': disabled }">
+  <div
+    ref="root"
+    class="u-upload"
+    :class="{ 'u-upload--drag': effectiveDrag, 'is-disabled': disabled }"
+  >
     <input
       ref="inputRef"
       class="u-upload__input"
@@ -348,7 +357,7 @@ defineExpose({ root, input: inputRef, open });
       @dragleave="onDragLeave"
       @drop.prevent="onDrop"
     >
-      <slot>{{ drag ? labels.hint : labels.click }}</slot>
+      <slot>{{ effectiveDrag ? labels.hint : labels.click }}</slot>
     </div>
     <ul v-if="showFileList && files.length" class="u-upload__list">
       <li
