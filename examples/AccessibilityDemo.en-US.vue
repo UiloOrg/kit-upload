@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { ULabel } from '@uilo/kit-label';
 import { ref } from 'vue';
 
 import { UUpload, type UploadFile } from '@uilo/kit-upload';
@@ -8,7 +9,7 @@ const files = ref<UploadFile[]>([]);
 
 <template>
   <div class="demo">
-    <label id="resume-label" class="demo-label">Resume file</label>
+    <ULabel id="resume-label" text="Resume file" />
     <UUpload
       id="resume-upload"
       v-model:file-list="files"
@@ -30,12 +31,6 @@ const files = ref<UploadFile[]>([]);
   display: grid;
   gap: var(--uilo-space-2);
   width: 360px;
-}
-
-.demo-label {
-  color: var(--uilo-color-text-primary);
-  font-size: var(--uilo-font-size-13);
-  font-weight: var(--uilo-font-weight-medium);
 }
 
 .demo-hint {
