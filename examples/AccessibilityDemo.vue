@@ -30,7 +30,7 @@ const files = ref<UploadFile[]>([]);
 .demo {
   display: grid;
   gap: var(--uilo-space-2);
-  width: 360px;
+  width: min(100%, var(--uilo-size-360));
 }
 
 .demo-hint {

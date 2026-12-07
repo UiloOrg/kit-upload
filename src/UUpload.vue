@@ -397,8 +397,8 @@ defineExpose({ root, input: inputRef, open });
 
 .u-upload__input {
   position: absolute;
-  width: 1px;
-  height: 1px;
+  width: var(--uilo-size-1);
+  height: var(--uilo-size-1);
   padding: 0;
   overflow: hidden;
   clip: rect(0, 0, 0, 0);
@@ -412,7 +412,7 @@ defineExpose({ root, input: inputRef, open });
   text-align: center;
   cursor: pointer;
   background: var(--uilo-color-bg-subtle);
-  border: 1px dashed var(--uilo-color-border-default);
+  border: var(--uilo-border-width-hairline) dashed var(--uilo-color-border-default);
   border-radius: var(--uilo-radius-md);
 }
 
@@ -434,8 +434,8 @@ defineExpose({ root, input: inputRef, open });
 }
 
 .u-upload__trigger:focus-visible {
-  outline: 2px solid var(--uilo-color-action-primary);
-  outline-offset: 2px;
+  outline: var(--uilo-focus-ring-width) solid var(--uilo-color-action-primary);
+  outline-offset: var(--uilo-focus-ring-offset);
 }
 
 .is-disabled .u-upload__trigger {

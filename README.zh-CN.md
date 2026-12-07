@@ -62,7 +62,7 @@ const onExceed = (reason: string): void => {
   display: flex;
   flex-direction: column;
   gap: var(--uilo-space-2);
-  width: 360px;
+  width: min(100%, 360px);
 }
 
 .demo-message {
@@ -94,7 +94,7 @@ const files = ref<UploadFile[]>([]);
 
 <style scoped>
 .demo-upload {
-  width: 360px;
+  width: min(100%, 360px);
 }
 </style>
 ```
@@ -153,7 +153,7 @@ const files = ref<UploadFile[]>([]);
 .demo {
   display: grid;
   gap: var(--uilo-space-2);
-  width: 360px;
+  width: min(100%, 360px);
 }
 
 .demo-hint {
@@ -199,7 +199,7 @@ const onPreview = (file: UploadFile): void => {
 .demo {
   display: grid;
   gap: var(--uilo-space-2);
-  width: 360px;
+  width: min(100%, 360px);
 }
 
 .demo-hint {

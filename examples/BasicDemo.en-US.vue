@@ -32,7 +32,7 @@ const onExceed = (reason: string): void => {
   display: flex;
   flex-direction: column;
   gap: var(--uilo-space-2);
-  width: 360px;
+  width: min(100%, var(--uilo-size-360));
 }
 
 .demo-message {

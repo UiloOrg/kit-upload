@@ -16,6 +16,6 @@ const files = ref<UploadFile[]>([]);
 
 <style scoped>
 .demo-upload {
-  width: 360px;
+  width: min(100%, var(--uilo-size-360));
 }
 </style>
