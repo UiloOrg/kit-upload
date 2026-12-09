@@ -153,8 +153,8 @@ export interface Expose {
 </script>
 
 <script setup lang="ts">
-import { useUiloConfig, useComponentProps } from '@uilo/kit-config';
-import { computed, onMounted, ref, useId, useSlots, watch } from 'vue';
+import { useUiloConfig, useComponentProps, useInputMode } from '@uilo/kit-config';
+import { computed, ref, useId, useSlots, watch } from 'vue';
 
 const rawProps = withDefaults(defineProps<Props>(), {
   multiple: false,
@@ -183,11 +183,8 @@ const root = ref<HTMLElement>();
 const inputRef = ref<HTMLInputElement | null>(null);
 const innerFiles = ref<UploadFile[]>([...(props.fileList ?? [])]);
 const dragging = ref(false);
-const coarsePointer = ref(false);
-onMounted(() => {
-  coarsePointer.value = window.matchMedia('(pointer: coarse)').matches;
-});
-const effectiveDrag = computed(() => props.drag && !coarsePointer.value);
+const inputMode = useInputMode();
+const effectiveDrag = computed(() => props.drag && !inputMode.value.coarsePointer);
 
 const files = computed(() => props.fileList ?? innerFiles.value);
 
@@ -423,19 +420,12 @@ defineExpose({ root, input: inputRef, open });
 
 .u-upload__custom-trigger.is-dragging {
   border-radius: var(--uilo-radius-md);
-  outline: var(--uilo-focus-ring-width) dashed var(--uilo-color-action-primary);
-  outline-offset: var(--uilo-space-1);
 }
 
 .u-upload__trigger:hover:not(.is-disabled),
 .u-upload__trigger.is-dragging {
-  color: var(--uilo-color-action-primary);
-  border-color: var(--uilo-color-action-primary);
-}
-
-.u-upload__trigger:focus-visible {
-  outline: var(--uilo-focus-ring-width) solid var(--uilo-color-focus-ring);
-  outline-offset: var(--uilo-focus-ring-offset);
+  border-color: var(--uilo-color-border-strong);
+  background: var(--uilo-color-bg-subtle);
 }
 
 .is-disabled .u-upload__trigger {
@@ -495,14 +485,17 @@ defineExpose({ root, input: inputRef, open });
   border: 0;
 }
 
-.u-upload__remove:hover {
-  color: var(--uilo-color-state-danger);
+@media (pointer: coarse), (width <= 640px) {
+  .u-upload__remove {
+    width: var(--uilo-control-height-touch-min);
+    height: var(--uilo-control-height-touch-min);
+  }
 }
 
-.u-upload__name:focus-visible,
-.u-upload__remove:focus-visible {
-  outline: var(--uilo-focus-ring-width) solid var(--uilo-color-focus-ring);
-  outline-offset: var(--uilo-focus-ring-offset);
+@media (hover: hover) and (pointer: fine) {
+  .u-upload__remove:hover {
+    color: var(--uilo-color-state-danger);
+  }
 }
 
 .u-upload__tip {

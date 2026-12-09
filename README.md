@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/uilo-kit-lockup-dark.svg" />
+    <img src="./assets/uilo-kit-lockup.svg" alt="Uilo Kit" width="168" />
+  </picture>
+</p>
+
 # UUpload Upload
 
 English | [简体中文](https://github.com/UiloOrg/kit-upload/blob/main/README.zh-CN.md)
@@ -62,7 +69,7 @@ const onExceed = (reason: string): void => {
   display: flex;
   flex-direction: column;
   gap: var(--uilo-space-2);
-  width: min(100%, 360px);
+  width: min(100%, var(--uilo-size-360));
 }
 
 .demo-message {
@@ -94,7 +101,7 @@ const files = ref<UploadFile[]>([]);
 
 <style scoped>
 .demo-upload {
-  width: min(100%, 360px);
+  width: min(100%, var(--uilo-size-360));
 }
 </style>
 ```
@@ -153,7 +160,7 @@ const files = ref<UploadFile[]>([]);
 .demo {
   display: grid;
   gap: var(--uilo-space-2);
-  width: min(100%, 360px);
+  width: min(100%, var(--uilo-size-360));
 }
 
 .demo-hint {
@@ -201,7 +208,7 @@ const onPreview = (file: UploadFile): void => {
 .demo {
   display: grid;
   gap: var(--uilo-space-2);
-  width: min(100%, 360px);
+  width: min(100%, var(--uilo-size-360));
 }
 
 .demo-hint {
