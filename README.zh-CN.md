@@ -16,7 +16,7 @@
 - 分类：表单
 - 起始版本：0.1.0
 - 仓库：[UiloOrg/kit-upload](https://github.com/UiloOrg/kit-upload)
-- 文档：[uilo.dev/zh-CN/components/upload](https://uilo.dev/zh-CN/components/upload)
+- 文档：[uiloorg.github.io/kit/zh-CN/components/upload](https://uiloorg.github.io/kit/zh-CN/components/upload)
 
 ## 安装
 

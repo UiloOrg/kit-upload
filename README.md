@@ -13,10 +13,10 @@ English | [简体中文](https://github.com/UiloOrg/kit-upload/blob/main/README.
 
 File picker and drop zone with controlled list, type/size/count validation, native attributes, auto-upload and preview events.
 
-- Category：Form
-- Since：0.1.0
-- Repository：[UiloOrg/kit-upload](https://github.com/UiloOrg/kit-upload)
-- Documentation：[uilo.dev/components/upload](https://uilo.dev/components/upload)
+- Category: Form
+- Since: 0.1.0
+- Repository: [UiloOrg/kit-upload](https://github.com/UiloOrg/kit-upload)
+- Documentation: [uiloorg.github.io/kit/components/upload](https://uiloorg.github.io/kit/components/upload)
 
 ## Install
 
