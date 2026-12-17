@@ -7,6 +7,8 @@ import BasicDemo from '../../examples/BasicDemo.vue';
 import DragDemo from '../../examples/DragDemo.vue';
 import TriggerDemo from '../../examples/TriggerDemo.vue';
 
+import UploadCoverageDemo from './UploadCoverageDemo.vue';
+
 createApp(BasicDemo).mount('#app');
 
 for (const [id, component] of [
@@ -19,4 +21,11 @@ for (const [id, component] of [
   container.id = id;
   document.body.appendChild(container);
   createApp(component).mount(container);
+}
+
+if (new URLSearchParams(window.location.search).has('coverage')) {
+  const container = document.createElement('div');
+  container.id = 'coverage-upload';
+  document.body.appendChild(container);
+  createApp(UploadCoverageDemo).mount(container);
 }
