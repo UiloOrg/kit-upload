@@ -86,22 +86,5 @@
     "@uilo/kit-config": "^0.1.4",
     "@uilo/kit-style": "^0.1.2",
     "@uilo/kit-tokens": "^0.1.4"
-  },
-  "uilo": {
-    "name": "UUpload",
-    "since": "0.1.0",
-    "examplesOrder": [
-      "BasicDemo",
-      "DragDemo",
-      "TriggerDemo",
-      "AccessibilityDemo",
-      "AutoUploadDemo"
-    ],
-    "readmeBanner": {
-      "light": "./assets/uilo-kit-lockup.svg",
-      "dark": "./assets/uilo-kit-lockup-dark.svg",
-      "alt": "Uilo Kit",
-      "width": 168
-    }
   }
 }
