@@ -2,7 +2,7 @@ import { mount } from '@vue/test-utils';
 import { nextTick } from 'vue';
 import { describe, expect, it, vi } from 'vitest';
 
-import UUpload from '../src/UUpload.vue';
+import { UUpload } from '../src';
 
 const file = (name: string, type: string, size = 1024): File => {
   const content = new Uint8Array(size);
@@ -31,6 +31,22 @@ describe('UUpload', () => {
     expect(wrapper.emitted('update:fileList')?.[0]?.[0]).toHaveLength(1);
     expect(wrapper.find('.u-upload__name').text()).toBe('a.png');
     expect(wrapper.find('.u-upload__size').text()).toBe('1.0 KB');
+  });
+
+  it('accept 支持通配与精确 MIME 类型', async () => {
+    const wildcard = mount(UUpload, { props: { accept: 'image/*', multiple: true } });
+    await selectFiles(wildcard, [file('a.png', 'image/jpeg')]);
+    expect(wildcard.emitted('select')?.[0]?.[0]).toHaveLength(1);
+
+    const exact = mount(UUpload, { props: { accept: 'image/png', multiple: true } });
+    await selectFiles(exact, [file('b.png', 'image/png')]);
+    expect(exact.emitted('select')?.[0]?.[0]).toHaveLength(1);
+  });
+
+  it('文件大小显示为 MB', async () => {
+    const wrapper = mount(UUpload, { props: { multiple: true } });
+    await selectFiles(wrapper, [file('big.png', 'image/png', 2 * 1024 * 1024)]);
+    expect(wrapper.find('.u-upload__size').text()).toBe('2.0 MB');
   });
 
   it('拒绝类型不匹配的文件', async () => {
@@ -106,6 +122,10 @@ describe('UUpload', () => {
   it('拖拽释放后加入文件', async () => {
     const wrapper = mount(UUpload, { props: { drag: true, multiple: true } });
     const trigger = wrapper.find('.u-upload__trigger');
+    await trigger.trigger('dragover');
+    expect(trigger.classes()).toContain('is-dragging');
+    await trigger.trigger('dragleave');
+    expect(trigger.classes()).not.toContain('is-dragging');
     await trigger.trigger('dragover');
     expect(trigger.classes()).toContain('is-dragging');
     const dataTransfer = new DataTransfer();
