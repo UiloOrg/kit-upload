@@ -9,8 +9,6 @@
 
 English | [简体中文](https://github.com/UiloOrg/kit-upload/blob/main/README.zh-CN.md)
 
-> Auto-generated. Edit TSDoc in the component `<script>` block, copy in `src/i18n/*.json`, or `uilo` in `package.json`, then run `pnpm docs:gen`.
-
 File picker and drop zone with controlled list, type/size/count validation, native attributes, auto-upload and preview events.
 
 - Category: Form

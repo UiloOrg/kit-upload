@@ -9,8 +9,6 @@
 
 [English](https://github.com/UiloOrg/kit-upload/blob/main/README.md) | 简体中文
 
-> 自动生成，请修改组件 `<script>` 块的 TSDoc、`src/i18n/*.json` 文案或 `package.json` 的 `uilo` 后运行 `pnpm docs:gen`。
-
 文件选择与拖拽上传入口，支持受控列表、类型/大小/数量校验、原生属性、自动上传事件与预览事件。
 
 - 分类：表单
