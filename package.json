@@ -1,6 +1,6 @@
 {
   "name": "@uilo/kit-upload",
-  "version": "0.2.2",
+  "version": "1.0.0",
   "description": "Uilo 前端表单 UUpload 上传",
   "type": "module",
   "main": "./dist/index.js",
@@ -43,9 +43,9 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.49.1",
-    "@uilo/cli-press": "^0.5.1",
-    "@uilo/kit-label": "^0.2.2",
-    "@uilo/test-utils": "^0.1.2",
+    "@uilo/cli-press": "^1.0.0",
+    "@uilo/kit-label": "^1.0.0",
+    "@uilo/test-utils": "^1.0.0",
     "@vitejs/plugin-vue": "^5.2.1",
     "@vitest/browser": "2.1.9",
     "@vitest/coverage-v8": "^2.1.8",
@@ -64,9 +64,9 @@
     "vue": "3.5.13",
     "vue-tsc": "^2.2.0",
     "@uilo/cli-publish": "^0.1.2",
-    "@uilo/config": "^0.2.20",
-    "@uilo/cli-agents-md": "^0.4.3",
-    "@uilo/cli-ci": "^0.1.0"
+    "@uilo/config": "^1.0.0",
+    "@uilo/cli-agents-md": "^1.0.0",
+    "@uilo/cli-ci": "^1.0.0"
   },
   "simple-git-hooks": {
     "pre-commit": "pnpm exec lint-staged"
@@ -81,11 +81,12 @@
     "url": "https://github.com/UiloOrg/kit-upload.git"
   },
   "publishConfig": {
-    "access": "restricted"
+    "access": "public"
   },
   "dependencies": {
-    "@uilo/kit-config": "^0.1.4",
-    "@uilo/kit-style": "^0.1.2",
-    "@uilo/kit-tokens": "^0.1.4"
-  }
+    "@uilo/kit-config": "^1.0.0",
+    "@uilo/kit-style": "^1.0.0",
+    "@uilo/kit-tokens": "^1.0.0"
+  },
+  "license": "MIT"
 }

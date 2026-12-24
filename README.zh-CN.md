@@ -12,7 +12,6 @@
 文件选择与拖拽上传入口，支持受控列表、类型/大小/数量校验、原生属性、自动上传事件与预览事件。
 
 - 分类：表单
-- 起始版本：0.1.0
 - 仓库：[UiloOrg/kit-upload](https://github.com/UiloOrg/kit-upload)
 - 文档：[uiloorg.github.io/kit/zh-CN/components/upload](https://uiloorg.github.io/kit/zh-CN/components/upload)
 
